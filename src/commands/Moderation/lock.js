@@ -1,3 +1,4 @@
+
 import { SlashCommandBuilder, PermissionFlagsBits, PermissionsBitField, ChannelType } from 'discord.js';
 import { createEmbed, successEmbed, infoEmbed, warningEmbed } from '../../utils/embeds.js';
 import { logEvent } from '../../utils/moderation.js';
@@ -6,13 +7,14 @@ import { getColor } from '../../config/bot.js';
 
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
+
 export default {
     data: new SlashCommandBuilder()
     .setName("lock")
     .setDescription(
-      "Locks the current channel (prevents @everyone from sending messages).",
+      "Locks the current channel (prevents everyone from sending messages).",
     )
-.setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels),
+    .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels),
   category: "moderation",
 
   async execute(interaction, config, client) {
@@ -27,18 +29,27 @@ export default {
     }
 
     const channel = interaction.channel;
-    const everyoneRole = interaction.guild.roles.everyone;
+    const fansRole = interaction.guild.roles.cache.find(
+      role => role.name === 'Fans'
+    );
+
+    if (!fansRole) {
+      return await replyUserError(interaction, {
+        type: ErrorTypes.UNKNOWN,
+        message: 'Could not find the Fans role. Please check that the role exists.'
+      });
+    }
 
     try {
-      const currentPermissions = channel.permissionsFor(everyoneRole);
-      if (currentPermissions.has(PermissionFlagsBits.SendMessages) === false) {
-        return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: `${channel} is already locked.` });
+      const currentPermissions = channel.permissionsFor(fansRole);
+      if (currentPermissions?.has(PermissionFlagsBits.SendMessages) === false) {
+        return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: `${channel} is already locked for the Fans role.` });
       }
 
       await channel.permissionOverwrites.edit(
-        everyoneRole,
+        fansRole,
         { SendMessages: false },
-{ type: 0, reason: `Channel locked by ${interaction.user.tag}` },
+        { reason: `Channel locked for Fans by ${interaction.user.tag}` },
       );
 
       await logEvent({
@@ -60,7 +71,7 @@ export default {
         embeds: [
           successEmbed(
             `🔒 **Channel Locked**`,
-            `${channel} is now locked down. No one can speak here now.`,
+            `${channel} is now locked for the Fans role. Other roles are unaffected.`,
           ),
         ],
       });
