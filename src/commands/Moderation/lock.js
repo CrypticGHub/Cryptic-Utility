@@ -70,7 +70,7 @@ export default {
         embeds: [
           successEmbed(
             `🔒 **Channel Locked**`,
-            `${channel} is now locked for the Fans role. Other roles are unaffected.`,
+            `${channel} is now locked for the Fans role.`,
           ),
         ],
       });
