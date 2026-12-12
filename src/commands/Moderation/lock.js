@@ -42,7 +42,7 @@ export default {
     try {
       const currentPermissions = channel.permissionsFor(fansRole);
       if (currentPermissions?.has(PermissionFlagsBits.SendMessages) === false) {
-        return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: `${channel} is already locked for the Fans role.` });
+        return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: `${channel} is already locked for the Everyone` });
       }
 
       await channel.permissionOverwrites.edit(
@@ -70,7 +70,7 @@ export default {
         embeds: [
           successEmbed(
             `🔒 **Channel Locked**`,
-            `${channel} is now locked for the Fans role.`,
+            `${channel} is now locked for the Everyone`,
           ),
         ],
       });
