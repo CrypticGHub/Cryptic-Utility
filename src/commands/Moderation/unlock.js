@@ -81,7 +81,7 @@ export default {
                 embeds: [
                     successEmbed(
                         `🔓 **Channel Unlocked**`,
-                        `${channel} is now unlocked for Everyone`,
+                        `${channel} is now unlocked for Everyone.`,
                     ),
                 ],
             });
