@@ -70,7 +70,7 @@ export default {
         embeds: [
           successEmbed(
             `🔒 **Channel Locked**`,
-            `${channel} is now locked for the Everyone`,
+            `${channel} is now locked for Everyone.`,
           ),
         ],
       });
