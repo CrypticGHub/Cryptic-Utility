@@ -12,7 +12,7 @@ export default {
     data: new SlashCommandBuilder()
         .setName("unlock")
         .setDescription(
-            "Unlocks the current channel (allows the Everyone to send messages).",
+            "Unlocks the current channel (allows Everyone to send messages).",
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels),
     category: "moderation",
